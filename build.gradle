@@ -10,6 +10,8 @@ def isNonStable = { String version ->
     return !stableKeyword && !(version ==~ regex)
 }
 
+def rootLibs = libs
+
 subprojects {
     apply plugin: "java"
     apply plugin: 'net.ltgt.errorprone'
@@ -48,16 +50,16 @@ subprojects {
 
     // Standard libraries added to all projects
     dependencies {
-        errorprone(libs.errorprone.core)
-        compileOnly libs.errorprone.annotations
+        errorprone(rootLibs.errorprone.core)
+        compileOnly rootLibs.errorprone.annotations
 
-        implementation libs.slf4j.api
+        implementation rootLibs.slf4j.api
 
-        testImplementation(platform(libs.junit.bom))
-        testImplementation libs.junit.jupiter
-        testRuntimeOnly libs.junit.platform.launcher
+        testImplementation(platform(rootLibs.junit.bom))
+        testImplementation rootLibs.junit.jupiter
+        testRuntimeOnly rootLibs.junit.platform.launcher
 
-        testImplementation libs.mockito.core
+        testImplementation rootLibs.mockito.core
     }
 
 }
